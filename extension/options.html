@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Enhancer Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>⚙️ Prompt Enhancer Settings</h1>
+      <p class="subtitle">Configure approved sites and preferences</p>
+    </div>
+
+    <div class="content">
+      <section class="section">
+        <h2>🔑 Gemini API Key</h2>
+        <p class="description">Enter your Google Gemini API key to enable prompt enhancement.</p>
+        <p class="hint">Get your free API key from: <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a></p>
+        
+        <div class="api-key-section">
+          <div class="input-group">
+            <input 
+              type="password" 
+              id="api-key-input" 
+              placeholder="AIza..." 
+              class="input-field api-key-input"
+            />
+            <button id="toggle-visibility-btn" class="btn-icon" title="Show/Hide API Key">
+              👁️
+            </button>
+          </div>
+          
+          <div class="api-key-actions">
+            <button id="test-api-btn" class="btn-primary">🧪 Test API Key</button>
+            <button id="save-api-btn" class="btn-success">💾 Save API Key</button>
+          </div>
+          
+          <div id="api-status" class="api-status" style="display: none;">
+            <span class="status-icon"></span>
+            <span class="status-message"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>📍 Approved Websites</h2>
+        <p class="description">The extension will only activate on these websites. Add or remove sites as needed.</p>
+        
+        <div class="sites-list" id="sites-list">
+          <div class="loading">Loading sites...</div>
+        </div>
+
+        <div class="add-site">
+          <input 
+            type="url" 
+            id="new-site-input" 
+            placeholder="https://example.com/" 
+            class="input-field"
+          />
+          <button id="add-site-btn" class="btn-primary">➕ Add Site</button>
+        </div>
+
+        <div class="default-sites">
+          <h3>Default Sites:</h3>
+          <ul>
+            <li>https://chatgpt.com/</li>
+            <li>https://gemini.google.com/</li>
+            <li>https://claude.ai/</li>
+            <li>https://www.perplexity.ai/</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>🔧 Backend Configuration</h2>
+        <p class="description">Make sure the Python backend server is running at:</p>
+        <code class="code-block">http://127.0.0.1:5000</code>
+        <p class="hint">See README.md for setup instructions.</p>
+      </section>
+
+      <section class="section">
+        <h2>ℹ️ About</h2>
+        <p>Prompt Enhancer v1.0.0</p>
+        <p class="description">Enhance your chatbot prompts with AI-powered suggestions using Google's Gemini API.</p>
+      </section>
+    </div>
+
+    <div class="footer">
+      <button id="save-btn" class="btn-success">💾 Save Changes</button>
+      <button id="reset-btn" class="btn-secondary">🔄 Reset to Defaults</button>
+    </div>
+  </div>
+
+  <div id="notification" class="notification"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>

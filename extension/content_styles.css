@@ -1,0 +1,228 @@
+/* Styles for the Prompt Enhancer extension */
+
+.prompt-enhancer-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s ease;
+  display: none;
+  z-index: 10000;
+  white-space: nowrap;
+}
+
+.prompt-enhancer-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+  background: linear-gradient(135deg, #7c8ff5 0%, #8b5ab8 100%);
+}
+
+.prompt-enhancer-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Enhance+ button - special styling */
+.enhance-plus-btn {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  box-shadow: 0 4px 12px rgba(240, 147, 251, 0.4);
+}
+
+.enhance-plus-btn:hover {
+  background: linear-gradient(135deg, #f5a3ff 0%, #ff6b7e 100%);
+  box-shadow: 0 6px 16px rgba(240, 147, 251, 0.5);
+}
+
+.prompt-enhancer-overlay {
+  position: fixed;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  width: 600px;  /* Medium starting width */
+  height: 500px;  /* Medium starting height */
+  /* NO max-width or max-height - user can resize as big as they want! */
+  overflow: hidden;  /* Keep hidden for content, resize still works */
+  z-index: 9999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  display: flex;
+  flex-direction: column;
+  resize: both;  /* Both directions */
+  min-width: 300px;  /* Minimum width */
+  min-height: 200px;  /* Minimum height */
+}
+
+/* Add visual resize handle indicator */
+.prompt-enhancer-overlay::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, transparent 50%, rgba(102, 126, 234, 0.3) 50%);
+  border-bottom-right-radius: 12px;
+  cursor: nwse-resize;
+  pointer-events: none;
+}
+
+.overlay-header {
+  position: sticky;
+  top: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 16px 20px;
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1;
+  cursor: move;
+  user-select: none;
+  flex-shrink: 0;
+  pointer-events: auto;  /* Ensure header is clickable */
+}
+
+.overlay-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  pointer-events: none;  /* Prevent interference with dragging */
+}
+
+.close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 24px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  pointer-events: auto;  /* Ensure close button works */
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.suggestions-list {
+  padding: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;  /* Hide horizontal scroll */
+  flex: 1;
+  border-radius: 0 0 12px 12px;  /* Match overlay radius */
+}
+
+.suggestion-item {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #e9ecef;
+  transition: all 0.2s;
+}
+
+.suggestion-item:hover {
+  border-color: #667eea;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+}
+
+.suggestion-text {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.suggestion-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.replace-btn {
+  background: #667eea;
+  color: white;
+}
+
+.replace-btn:hover {
+  background: #5568d3;
+}
+
+.copy-btn {
+  background: #48bb78;
+  color: white;
+}
+
+.copy-btn:hover {
+  background: #38a169;
+}
+
+.save-btn {
+  background: #ed8936;
+  color: white;
+}
+
+.save-btn:hover {
+  background: #dd6b20;
+}
+
+.prompt-enhancer-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #333;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 10001;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 0.3s ease;
+}
+
+.prompt-enhancer-notification.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Scrollbar styling for overlay */
+.prompt-enhancer-overlay::-webkit-scrollbar {
+  width: 8px;
+}
+
+.prompt-enhancer-overlay::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 0 12px 12px 0;
+}
+
+.prompt-enhancer-overlay::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.prompt-enhancer-overlay::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Enhancer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>✨ Prompt Enhancer</h1>
+      <p class="subtitle">Manage your saved prompts</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="saved">Saved Prompts</button>
+      <button class="tab-btn" data-tab="settings">Settings</button>
+    </div>
+
+    <div class="tab-content" id="saved-tab">
+      <div id="prompts-list" class="prompts-list">
+        <div class="loading">Loading saved prompts...</div>
+      </div>
+      <div id="empty-state" class="empty-state" style="display: none;">
+        <p>📝 No saved prompts yet!</p>
+        <p class="hint">Save your favorite enhanced prompts while using the extension.</p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="settings-tab" style="display: none;">
+      <div class="settings-info">
+        <p>⚙️ For advanced settings, visit the <a href="#" id="open-options">Options Page</a></p>
+      </div>
+      
+      <div class="quick-add-site">
+        <h3>Quick Add Site</h3>
+        <p class="hint">Add the current site to approved sites list</p>
+        <button id="add-current-site-btn" class="btn-primary">➕ Add This Site</button>
+        <div id="add-site-status" class="status-message" style="display: none;"></div>
+      </div>
+      
+      <div class="server-status">
+        <h3>Server Status</h3>
+        <div id="status-indicator" class="status">
+          <span class="status-dot"></span>
+          <span id="status-text">Checking...</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <button id="refresh-btn" class="btn-secondary">🔄 Refresh</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
